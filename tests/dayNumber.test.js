@@ -1,0 +1,24 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+
+import { parseChallengeDay } from '../src/utils/dayNumber.js';
+
+describe('parseChallengeDay', () => {
+  it('accepts a valid day inside the challenge range', () => {
+    assert.equal(parseChallengeDay('12', 60), 12);
+    assert.equal(parseChallengeDay(1, 60), 1);
+    assert.equal(parseChallengeDay('60', 60), 60);
+  });
+
+  it('uses the fallback for invalid and out-of-range values', () => {
+    assert.equal(parseChallengeDay('abc', 60), 12);
+    assert.equal(parseChallengeDay('0', 60), 12);
+    assert.equal(parseChallengeDay('61', 60), 12);
+    assert.equal(parseChallengeDay('', 60), 12);
+  });
+
+  it('uses day one if the fallback itself is invalid', () => {
+    assert.equal(parseChallengeDay('abc', 60, 99), 1);
+    assert.equal(parseChallengeDay('abc', 0, 12), 1);
+  });
+});

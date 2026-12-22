@@ -49,3 +49,11 @@ npm run build
 npm run preview
 ```
 https://hackathon-project-two-iota.vercel.app/
+
+## Additional Project Documentation
+
+- [Product flow and route overview](docs/product-flow.md)
+- [Responsive, route, and accessibility QA checklist](docs/quality-checklist.md)
+- [Local development guide](docs/development.md)
+
+GitHub Actions runs the Vite production build on pushes and pull requests to `main`.

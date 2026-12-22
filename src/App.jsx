@@ -4,6 +4,7 @@ import { LandingLayout, AppLayout } from './components/layout/Layout';
 import LandingPage from './pages/LandingPage';
 import DashboardPage from './pages/DashboardPage';
 import DayPage from './pages/DayPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
   return (
@@ -34,6 +35,7 @@ export default function App() {
               </AppLayout>
             }
           />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
     </AppProvider>

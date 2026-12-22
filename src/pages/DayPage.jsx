@@ -2,11 +2,12 @@ import { Link, useParams } from 'react-router-dom';
 import Card from '../components/ui/Card';
 import Badge from '../components/ui/Badge';
 import { getChallenge, student } from '../data/mockData';
+import { parseChallengeDay } from '../utils/dayNumber';
 import { DailyMomentum, RequirementsChecklist, ProofOfWorkForm } from '../components/day/DayComponents';
 
 export default function DayPage() {
   const { dayNum } = useParams();
-  const day = parseInt(dayNum, 10) || 12;
+  const day = parseChallengeDay(dayNum, student.totalDays, 12);
   const challenge = getChallenge(day);
 
   return (

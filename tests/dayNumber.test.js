@@ -32,3 +32,13 @@ describe('parseChallengeDay whitespace and numeric values', () => {
     assert.equal(parseChallengeDay('8.5', 60), 12);
   });
 });
+
+describe('parseChallengeDay fallback boundaries', () => {
+  it('accepts the final valid fallback day', () => {
+    assert.equal(parseChallengeDay('bad', 60, 60), 60);
+  });
+
+  it('rejects a zero fallback and uses day one', () => {
+    assert.equal(parseChallengeDay('bad', 60, 0), 1);
+  });
+});

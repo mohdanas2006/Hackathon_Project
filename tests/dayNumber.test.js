@@ -22,3 +22,13 @@ describe('parseChallengeDay', () => {
     assert.equal(parseChallengeDay('abc', 0, 12), 1);
   });
 });
+
+describe('parseChallengeDay whitespace and numeric values', () => {
+  it('trims whitespace around valid day strings', () => {
+    assert.equal(parseChallengeDay('  8  ', 60), 8);
+  });
+
+  it('rejects fractional day values', () => {
+    assert.equal(parseChallengeDay('8.5', 60), 12);
+  });
+});
